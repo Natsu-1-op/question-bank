@@ -2888,14 +2888,18 @@ async function exportExamPdf(ids, opts = {}) {
             } else {
                 appendPrintRichText(body, cleaned);
             }
-            const figs = Array.isArray(q["配图文件"]) ? q["配图文件"] : [];
-            if (figs.length) {
+            const qid = q["编号"];
+            const references = bank.references?.[qid] || [];
+            const diagrams = references.length && /^R-202[1-4]-计算/.test(qid) ? [] : (bank.figures?.[qid] || []);
+            const figIds = [...new Set([...diagrams, ...references.map(r => r.image)].filter(Boolean))];
+            if (figIds.length) {
                 const figWrap = element("div", undefined, "ep-figs");
-                for (const figId of figs) {
+                for (const figId of figIds) {
                     const img = document.createElement("img");
                     img.alt = "配图";
-                    const ext = String(bank.assetPaths?.[figId] || figId || "").split(".").at(-1).toLowerCase();
-                    const p = loadImage(img, figId, MIME[ext] || "image/svg+xml").then(() => {
+                    const ext = String(bank.assetPaths?.[figId] || "").split(".").at(-1).toLowerCase();
+                    const legacyType = figId.startsWith("scan-") || figId.startsWith("ref-") || figId.startsWith("fig-") || figId.startsWith("figure-extra-") || figId === "figure-hecht-8-36" ? "image/webp" : "image/png";
+                    const p = loadImage(img, figId, MIME[ext] || legacyType, new AbortController().signal).then(() => {
                         if (img.decode) return img.decode().catch(() => {});
                     }).catch(() => {});
                     pendingImgs.push(p);
