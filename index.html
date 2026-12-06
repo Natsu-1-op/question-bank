@@ -2744,7 +2744,7 @@ function isAdminAccess() {
     if (!STUDENT_MODE) return true;
     try {
         const s = JSON.parse(localStorage.getItem("hust839-admin-session") || "null");
-        return Boolean(s && s.email && Number(s.expiresAt) > Date.now());
+        return Boolean(s && typeof s === "object" && s.id && s.refresh && Number.isFinite(s.sessionExpiresAt) && s.sessionExpiresAt > Date.now());
     } catch { return false; }
 }
 function syncAdminExamControls() {
