@@ -350,7 +350,7 @@ body>header,#layout,#exam-banner,#pip-viewer,dialog,.study-fab,.study-toast{disp
 </details>
 </div>
 </section>
-<header><div class="header-start"><button id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="收起筛选栏" title="收起筛选栏"><span class="panel-icon" aria-hidden="true"></span></button><div><h1>华科光电复试题库</h1><p>光电探测与激光技术 · <span id="total"></span> 条</p></div></div><div class="header-actions"><button id="exam-open" type="button">模拟组卷</button><button id="focus-toggle" type="button" aria-pressed="false" title="专注刷题模式 (F)">专注模式</button><button id="progress-open" type="button">学习进度</button><details class="header-menu" id="header-menu"><summary>更多</summary><div class="header-menu-pop"><button id="personal-pass-menu" type="button" hidden>设备管理</button></div></details></div></header>
+<header><div class="header-start"><button id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="收起筛选栏" title="收起筛选栏"><span class="panel-icon" aria-hidden="true"></span></button><div><h1>华科光电复试题库</h1><p>光电探测与激光技术 · <span id="total"></span> 条</p></div></div><div class="header-actions"><button id="focus-toggle" type="button" aria-pressed="false" title="专注刷题模式 (F)">专注模式</button><button id="progress-open" type="button">学习进度</button><details class="header-menu" id="header-menu"><summary>更多</summary><div class="header-menu-pop"><button id="personal-pass-menu" type="button" hidden>设备管理</button></div></details></div></header>
 <div class="layout" id="layout" data-mobile="list">
 <aside id="sidebar" aria-label="题目搜索和结果">
 <div class="filter-box">
@@ -794,7 +794,7 @@ for (const name of ["origin","year","scope","tested"]) {
 function fillReviewFilters() {
     const qtype = $("qtype");
     if (qtype) {
-        const order = ["单选","填空","简答","计算","证明","综合","作图","非考纲题型"];
+        const order = ["选择","填空","简答","计算","其他"];
         const found = [...new Set(questions.map(q => q["题型"]).filter(Boolean))];
         found.sort((a, b) => {
             const ia = order.indexOf(a), ib = order.indexOf(b);
