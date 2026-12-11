@@ -6,7 +6,13 @@
  * 常规版通行证与限时链接纯存本机浏览器，支持 JSON 导出/导入备份。
  */
 (() => {
-    const STORE = "hust839-bank-memory";
+    const STORE = (() => {
+        try {
+            return JSON.parse(document.getElementById("internal-config")?.textContent || "{}").memoryStore || "hust839-bank-memory";
+        } catch {
+            return "hust839-bank-memory";
+        }
+    })();
     const ADMIN_SESSION_STORE = "hust839-admin-session";
     const PUSH_DELAY = 1500;
     const FEEDBACK_CATEGORIES = [
